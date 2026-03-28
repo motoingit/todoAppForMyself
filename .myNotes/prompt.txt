@@ -1,0 +1,63 @@
+
+
+**Your Role:** Senior React Native Architect (Expo & TypeScript Specialist)
+**Our Goal:** Build a "PriorityQueue-Based Priority Task Manager" using **React Native**, **Expo SDK 54+**, and **SQLite**.
+
+### **1. Data Architecture**
+* **Task Schema:** Create a TypeScript Interface `Task` and an **Expo SQLite** schema with fields:
+    * `id`: UUID (Primary Key)
+    * `title` & `description is optional`: Strings
+    * `tag`: Enum ('Work', 'Personal', 'Fitness')
+    * `priority`: Enum ('Low', 'Medium', 'High')
+    * `dueDate`: ISO 8601 String (Date only)
+    * `status`: Enum ('Pending', 'Completed')
+    * `urlLink`: String
+    * `subtasks`: JSON string (Array of `{ id, text, isDoneBox }`)
+    * `attachments`: any files
+* **Sorting Logic:** Implement a `getPrioritizedTasks` utility function. The primary sort is `priority` ( High > Medium > Low), secondary is `dueDate` (closest first), and tertiary is `createdAt` (newest first).
+
+### **2. Screen 1: Dashboard (Home)**
+* **Top Section:** Create a custom **Donut Chart** using `react-native-svg` to show the ratio of: Total Pending, high-priority Tasks, College Tasks, and Personal Tasks.
+* **Middle Section:** A horizontal **Filter Bar** (Tabs) to switch between: "Recently Added", "Top Priority", "College", "Personal", and "Today".
+* **Bottom Section (Add Task):** A scrollable form (or Bottom Sheet) with:
+    * Text inputs for Title/Description.
+    * **Priority Picker** (Segmented Control style).
+    * **Date Picker** (using `expo-date-picker`).
+    * **Subtask Manager:** A dynamic list where users can add/remove rows.
+    * **File Picker:** Integration via `expo-document-picker` (Max 3).
+
+### **3. Screen 2: Task Detail**
+* **Header:** Status and Priority badges pinned to the top-right.
+* **Body:** Large Title and readable Body Text.
+* **Link Preview:** Create a UI card that extracts the domain name and uses `expo-linking` to open the URL.
+* **Attachments:** A horizontal grid showing icons based on file type (PDF, JPG, etc.) and the file name.
+
+### **4. Screen 3: Task Master List**
+* **Layout:** A `FlashList` (Shopify's high-performance list) of all tasks showing Title, Priority badge, and Status.
+* **Filters:** Provide three distinct views:
+    1.  "Completed Tasks"
+    2.  "Pending" (Stack/Recent order)
+    3.  "Priority Stack" (The custom sorting logic).
+
+### **Technical Stack:**
+* **UI:** React Native + **NativeWind** (Tailwind CSS) or standard StyleSheets.
+* **Navigation:** **Expo Router** (File-based).
+* **Database:** `expo-sqlite` (to replace Room).
+* **State Management:** `Zustand` or `React Context`.
+
+---
+
+## **Key Tips for Success (RN Edition):**
+
+> **Ask for the "TypeScript Interfaces" first:** To avoid hitting character limits, tell the AI: "Start by generating only the TypeScript Enums, Interfaces, and the `expo-sqlite` database setup for this app."
+
+> **The Circular Graph:** Don't use heavy charting libraries. Tell the AI: "Use `react-native-svg` and `VictoryPie` (or just Path/Circle elements) to create the Donut Chart manually."
+
+> **Link Previews:** Instead of Ksoup, use a simple `fetch` to get the HTML and regex out the `<title>` tag, or simply use a "Link Preview" component that opens the site in an `expo-web-browser` modal.
+
+---
+
+### **A Quick Note on your Filesystem**
+Looking at your screenshot, you have a folder called `my-app` inside `myAppsSecreat`. This means you need to be inside the `my-app` folder when you run commands.
+
+**Would you like me to generate the `Task` interface and the SQLite database initialization code to get you started?**
